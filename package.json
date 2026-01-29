@@ -1,0 +1,34 @@
+{
+  "name": "repo-grid",
+  "version": "1.0.0",
+  "description": "Portfolio Intelligence Dashboard — Scan, score, and explore your entire repo portfolio",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "dev": "electron . --no-sandbox --dev"
+  },
+  "keywords": [
+    "portfolio",
+    "repos",
+    "dashboard",
+    "electron",
+    "code-quality"
+  ],
+  "author": {
+    "name": "J. Michaels",
+    "email": "software@jasonpaulmichaels.co",
+    "url": "https://github.com/sanchez314c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sanchez314c/repo-grid"
+  },
+  "homepage": "https://github.com/sanchez314c/repo-grid",
+  "license": "MIT",
+  "dependencies": {
+    "electron-store": "^11.0.2"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}
