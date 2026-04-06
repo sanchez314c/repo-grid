@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+
+# Archives & backups
+archive/
+*.tar.gz
+*.zip
+
+# Legacy versions
+legacy/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS junk
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+
+# Electron build artifacts
+*.AppImage
+*.deb
+*.snap
+*.exe
+*.dmg
+*.pkg
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+venv/
+.venv/
+
+# Misc
+.nyc_output/
+.cache/

@@ -1,0 +1,289 @@
+const { app, BrowserWindow, ipcMain, shell, dialog, Menu } = require('electron');
+const path = require('path');
+const { exec } = require('child_process');
+const fs = require('fs').promises;
+const fsSync = require('fs');
+const os = require('os');
+const Store = require('electron-store').default || require('electron-store');
+const { scanAllRepos } = require('./scanner');
+
+const store = new Store();
+let mainWindow;
+
+// Linux Chromium flags — must be set before app.whenReady()
+if (process.platform === 'linux') {
+  app.commandLine.appendSwitch('enable-transparent-visuals');
+  app.commandLine.appendSwitch('disable-gpu-compositing');
+  app.commandLine.appendSwitch('no-sandbox');
+}
+
+// Default scan directory
+const DEFAULT_SCAN_DIR = '/home/user/RAID/Development/Projects/portfolio';
+
+// Configuration
+const CONFIG = {
+  scanDir: store.get('scanDir', DEFAULT_SCAN_DIR),
+  logDir: path.join(os.homedir(), '.repo-grid'),
+};
+
+// Ensure log directory exists
+async function ensureDirectories() {
+  await fs.mkdir(CONFIG.logDir, { recursive: true });
+}
+
+function logError(error) {
+  const logPath = path.join(CONFIG.logDir, 'error.log');
+  const timestamp = new Date().toISOString();
+  const entry = `[${timestamp}] ${error.stack || error.message || error}\n`;
+  fsSync.appendFileSync(logPath, entry);
+}
+
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1400,
+    height: 900,
+    minWidth: 1100,
+    minHeight: 700,
+    show: false,
+    frame: false,
+    transparent: true,
+    titleBarStyle: 'hiddenInset',
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+      preload: path.join(__dirname, 'preload.js'),
+    },
+    backgroundColor: '#00000000',
+    hasShadow: false,
+    icon: path.join(__dirname, '..', 'resources', 'icons', 'icon.png'),
+  });
+
+  Menu.setApplicationMenu(null);
+
+  mainWindow.loadFile(path.join(__dirname, 'index.html'));
+
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+  });
+
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+
+  mainWindow.webContents.on('crashed', (event, killed) => {
+    if (!killed && mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.reload();
+    }
+  });
+
+  mainWindow.webContents.on('unresponsive', () => {
+    logError(new Error('Main window became unresponsive'));
+  });
+
+  if (process.env.NODE_ENV === 'development') {
+    mainWindow.webContents.openDevTools();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// APP LIFECYCLE
+// ═══════════════════════════════════════════════════════════════
+
+app.whenReady().then(async () => {
+  await ensureDirectories();
+  createWindow();
+});
+
+app.on('window-all-closed', () => {
+  app.quit();
+});
+
+app.on('activate', () => {
+  if (BrowserWindow.getAllWindows().length === 0) createWindow();
+});
+
+// ═══════════════════════════════════════════════════════════════
+// WINDOW CONTROLS
+// ═══════════════════════════════════════════════════════════════
+
+ipcMain.handle('window-minimize', () => {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.minimize();
+});
+
+ipcMain.handle('window-maximize', () => {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (mainWindow.isMaximized()) {
+      mainWindow.unmaximize();
+    } else {
+      mainWindow.maximize();
+    }
+  }
+});
+
+ipcMain.handle('window-close', () => {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.close();
+});
+
+// ═══════════════════════════════════════════════════════════════
+// SCANNING
+// ═══════════════════════════════════════════════════════════════
+
+ipcMain.handle('scan-repos', async () => {
+  try {
+    const scanDir = store.get('scanDir', DEFAULT_SCAN_DIR);
+
+    const results = await scanAllRepos(scanDir, (progress) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('scan-progress', progress);
+      }
+    });
+
+    // Cache results
+    store.set('cachedResults', results);
+    store.set('lastScanTime', new Date().toISOString());
+
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('scan-complete', { count: results.length });
+    }
+
+    return { success: true, data: results };
+  } catch (error) {
+    logError(error);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('scan-error', error.message);
+    }
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle('get-cached-results', () => {
+  const cached = store.get('cachedResults', null);
+  const lastScan = store.get('lastScanTime', null);
+  return { data: cached, lastScanTime: lastScan };
+});
+
+// ═══════════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════════
+
+ipcMain.handle('get-config', () => {
+  return {
+    scanDir: store.get('scanDir', DEFAULT_SCAN_DIR),
+    lastScanTime: store.get('lastScanTime', null),
+  };
+});
+
+ipcMain.handle('update-config', (event, key, value) => {
+  store.set(key, value);
+  return { success: true };
+});
+
+ipcMain.handle('select-scan-dir', async () => {
+  const result = await dialog.showOpenDialog(mainWindow, {
+    properties: ['openDirectory'],
+    title: 'Select Portfolio Directory',
+    defaultPath: store.get('scanDir', DEFAULT_SCAN_DIR),
+  });
+
+  if (!result.canceled && result.filePaths.length > 0) {
+    const dir = result.filePaths[0];
+    store.set('scanDir', dir);
+    return { success: true, path: dir };
+  }
+  return { success: false };
+});
+
+// ═══════════════════════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════════════════════
+
+ipcMain.handle('export-inventory', async (event, data) => {
+  const result = await dialog.showSaveDialog(mainWindow, {
+    title: 'Export Portfolio Inventory',
+    defaultPath: path.join(os.homedir(), 'Desktop', 'PORTFOLIO-INVENTORY.json'),
+    filters: [
+      { name: 'JSON', extensions: ['json'] },
+    ],
+  });
+
+  if (!result.canceled && result.filePath) {
+    try {
+      await fs.writeFile(result.filePath, JSON.stringify(data, null, 2), 'utf-8');
+      return { success: true, path: result.filePath };
+    } catch (error) {
+      logError(error);
+      return { success: false, error: error.message };
+    }
+  }
+  return { success: false, error: 'Cancelled' };
+});
+
+// ═══════════════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════════════
+
+ipcMain.handle('open-in-editor', async (event, repoPath) => {
+  try {
+    exec(`code "${repoPath}"`, (err) => {
+      if (err) {
+        // Fallback to xdg-open
+        exec(`xdg-open "${repoPath}"`);
+      }
+    });
+    return { success: true };
+  } catch (error) {
+    logError(error);
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle('open-in-terminal', async (event, repoPath) => {
+  try {
+    // Try common terminal emulators
+    const terminals = [
+      `gnome-terminal --working-directory="${repoPath}"`,
+      `xterm -e "cd '${repoPath}' && bash"`,
+      `konsole --workdir "${repoPath}"`,
+    ];
+
+    exec(terminals[0], (err) => {
+      if (err) exec(terminals[1], (err2) => {
+        if (err2) exec(terminals[2]);
+      });
+    });
+    return { success: true };
+  } catch (error) {
+    logError(error);
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle('open-in-file-manager', async (event, repoPath) => {
+  try {
+    shell.openPath(repoPath);
+    return { success: true };
+  } catch (error) {
+    logError(error);
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle('open-external', async (event, url) => {
+  try {
+    await shell.openExternal(url);
+    return { success: true };
+  } catch (error) {
+    logError(error);
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle('open-repo-github', async (event, url) => {
+  try {
+    await shell.openExternal(url);
+    return { success: true };
+  } catch (error) {
+    logError(error);
+    return { success: false, error: error.message };
+  }
+});

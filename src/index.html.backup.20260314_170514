@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoGrid</title>
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+           NEO-NOIR GLASS MONITOR — Design System Compliant
+           Reference: ~/.claude/commands/design-system-elements.md
+        ═══════════════════════════════════════════════════════════════ */
+
+        :root {
+            /* ── Backgrounds ── */
+            --bg-void: #0a0b0e;
+            --bg-surface: #111214;
+            --bg-card: #141518;
+            --bg-card-hover: #1a1b1f;
+            --bg-sidebar: #0d0e10;
+            --bg-tertiary: #18191c;
+            --bg-input: #18191c;
+            --bg-modal: rgba(10, 11, 14, 0.94);
+            --bg-tooltip: #222328;
+
+            /* ── Typography ── */
+            --text-primary: #e8e8ec;
+            --text-secondary: #9a9aa6;
+            --text-muted: #5c5c6a;
+            --text-dim: #44444e;
+            --text-heading: #f4f4f7;
+            --text-accent: #14b8a6;
+            --text-inverse: #0a0b0e;
+
+            /* ── Accent Colors ── */
+            --accent-teal: #14b8a6;
+            --accent-teal-dim: rgba(20, 184, 166, 0.12);
+            --accent-teal-glow: rgba(20, 184, 166, 0.25);
+            --accent-teal-hover: #0d9488;
+            --accent-blue: #06b6d4;
+            --accent-blue-dim: rgba(6, 182, 212, 0.15);
+            --accent-purple: #8b5cf6;
+            --accent-purple-dim: rgba(139, 92, 246, 0.15);
+            --accent-info: #38bdf8;
+
+            /* ── Status Colors ── */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --status-offline: #52525b;
+
+            /* ── Borders ── */
+            --border-subtle: #1e1e24;
+            --border-light: #2a2a30;
+            --border-glow: rgba(20, 184, 166, 0.25);
+            --border-input: #2a2a30;
+            --border-focus: #14b8a6;
+
+            /* ── Gradients ── */
+            --gradient-primary: linear-gradient(135deg, #14b8a6, #06b6d4);
+            --gradient-accent: linear-gradient(135deg, #14b8a6, #8b5cf6);
+            --gradient-card: linear-gradient(145deg, #141518, #18191c);
+            --gradient-sidebar: linear-gradient(180deg, #0d0e10, #0a0b0e);
+            --gradient-bg: linear-gradient(160deg, #0a0b0e, #0f1012);
+            --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+            --gradient-header: linear-gradient(90deg, #14b8a6, #06b6d4);
+
+            /* ── Shadows ── */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.2), 0 16px 32px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 4px 8px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.15), 0 16px 32px rgba(0, 0, 0, 0.2), 0 32px 64px rgba(0, 0, 0, 0.25);
+            --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.15);
+            --shadow-card-hover: 0 4px 8px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25), 0 16px 44px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 16px rgba(20, 184, 166, 0.15);
+            --shadow-glow-strong: 0 0 24px rgba(20, 184, 166, 0.25);
+            --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+
+            /* ── Border Radius ── */
+            --radius-xs: 4px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-card: 14px;
+            --radius-button: 10px;
+            --radius-input: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 20px;
+            --radius-2xl: 28px;
+            --radius-full: 9999px;
+
+            /* ── Spacing ── */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+
+            /* ── Typography Scale ── */
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-md: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 2rem;
+
+            /* ── Glass / Blur ── */
+            --blur-glass: 10px;
+            --blur-glass-heavy: 20px;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --glass-highlight: rgba(255, 255, 255, 0.06);
+
+            /* ── Transitions ── */
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+            --transition-slow: 400ms ease;
+
+            /* ── Scrollbar ── */
+            --scrollbar-thumb: #2a2a32;
+            --scrollbar-thumb-hover: #3a3a44;
+
+            /* ── Status Indicators ── */
+            --status-online: #10b981;
+            --status-busy: #ef4444;
+            --status-away: #f59e0b;
+
+            /* ── Tier Colors ── */
+            --tier-t1: #10b981;
+            --tier-t2: #06b6d4;
+            --tier-t3: #f59e0b;
+            --tier-t4: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { background: transparent !important; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, sans-serif;
+            color: var(--text-primary);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding: 16px;
+            height: 100vh;
+            -webkit-app-region: drag;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+        /* ═══════════════════════════════════════════════════════════════
+           APP CONTAINER
+        ═══════════════════════════════════════════════════════════════ */
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: var(--gradient-bg);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sidebar, .main-content, .toolbar, .title-bar-controls, .status-bar, .detail-panel {
+            -webkit-app-region: no-drag;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           TITLE BAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .title-bar {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 16px;
+            -webkit-app-region: drag;
+            z-index: 50;
+            background: transparent;
+            flex-shrink: 0;
+        }
+
+        .title-bar .app-icon {
+            height: 18px;
+            width: auto;
+            margin-right: 8px;
+            object-fit: contain;
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar .app-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-teal);
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        .title-bar .app-tagline {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .title-bar .spacer { flex: 1; }
+
+        .title-bar-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            -webkit-app-region: no-drag;
+            z-index: 200;
+        }
+
+        .title-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-right: 10px;
+        }
+
+        .title-bar-window-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .title-bar-action {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            transition: color var(--transition-fast);
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar-action:hover { color: var(--text-primary); }
+        .title-bar-action.about-btn:hover { color: var(--accent-teal); }
+
+        .title-bar-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+        }
+
+        .title-bar-btn.close-btn:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           TOOLBAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .toolbar-btn {
+            padding: 6px 14px;
+            border-radius: var(--radius-button);
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .toolbar-btn:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+            border-color: var(--border-glow);
+        }
+
+        .toolbar-btn.primary {
+            background: var(--gradient-button);
+            border-color: transparent;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .toolbar-btn.primary:hover {
+            opacity: 0.9;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .toolbar-btn.active {
+            background: var(--accent-teal-dim);
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .toolbar-search {
+            flex: 1;
+            max-width: 320px;
+            padding: 6px 12px;
+            border-radius: var(--radius-input);
+            border: 1px solid var(--border-input);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .toolbar-search:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px var(--accent-teal-dim);
+        }
+
+        .toolbar-search::placeholder { color: var(--text-dim); }
+
+        .toolbar-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border-subtle);
+        }
+
+        .toolbar-sort {
+            padding: 6px 10px;
+            border-radius: var(--radius-input);
+            border: 1px solid var(--border-input);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .toolbar-sort option { background: var(--bg-card); }
+
+        /* ═══════════════════════════════════════════════════════════════
+           APP BODY
+        ═══════════════════════════════════════════════════════════════ */
+
+        .app-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SIDEBAR — Filters
+        ═══════════════════════════════════════════════════════════════ */
+
+        .sidebar {
+            width: 220px;
+            min-width: 220px;
+            background: var(--gradient-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 12px 0;
+        }
+
+        .filter-section {
+            padding: 8px 16px;
+        }
+
+        .filter-section-title {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .filter-chip {
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--border-light);
+            color: var(--text-secondary);
+        }
+
+        .filter-chip.active {
+            background: var(--accent-teal-dim);
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .filter-chip .chip-count {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-left: 3px;
+        }
+
+        .filter-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 8px 16px;
+        }
+
+        .filter-range {
+            padding: 0 16px;
+        }
+
+        .filter-range label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .filter-range input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--border-light);
+            outline: none;
+        }
+
+        .filter-range input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-teal);
+            cursor: pointer;
+            box-shadow: 0 0 6px var(--accent-teal-glow);
+        }
+
+        .filter-range .range-value {
+            font-size: 11px;
+            color: var(--accent-teal);
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        .sidebar-stats {
+            padding: 12px 16px;
+            margin-top: auto;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .sidebar-stat .stat-value {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           MAIN CONTENT AREA
+        ═══════════════════════════════════════════════════════════════ */
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            min-width: 0;
+        }
+
+        /* Empty state */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            text-align: center;
+            gap: 16px;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .empty-state-desc {
+            font-size: 13px;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           GRID VIEW — Repo Cards
+        ═══════════════════════════════════════════════════════════════ */
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .repo-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 16px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .repo-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-1px);
+        }
+
+        .repo-card.selected {
+            border-color: var(--accent-teal);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .repo-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .repo-card-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-heading);
+            word-break: break-word;
+        }
+
+        .repo-card-tier {
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+
+        .tier-t1 { background: rgba(16, 185, 129, 0.15); color: var(--tier-t1); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .tier-t2 { background: rgba(6, 182, 212, 0.15); color: var(--tier-t2); border: 1px solid rgba(6, 182, 212, 0.3); }
+        .tier-t3 { background: rgba(245, 158, 11, 0.15); color: var(--tier-t3); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .tier-t4 { background: rgba(239, 68, 68, 0.15); color: var(--tier-t4); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .repo-card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .repo-card-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .stack-badge {
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+            font-size: 10px;
+            font-weight: 500;
+            background: var(--accent-teal-dim);
+            color: var(--accent-teal);
+            text-transform: lowercase;
+        }
+
+        .stack-badge.purple {
+            background: var(--accent-purple-dim);
+            color: var(--accent-purple);
+        }
+
+        .stack-badge.blue {
+            background: var(--accent-blue-dim);
+            color: var(--accent-blue);
+        }
+
+        .repo-card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .repo-card-category {
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .repo-card-loc {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            color: var(--text-dim);
+        }
+
+        /* Completeness bar */
+        .completeness-bar-wrap {
+            margin-top: 10px;
+        }
+
+        .completeness-bar-bg {
+            height: 4px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .completeness-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .completeness-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--text-dim);
+            margin-top: 3px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           LIST VIEW — Table
+        ═══════════════════════════════════════════════════════════════ */
+
+        .repo-list {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .repo-list th {
+            text-align: left;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .repo-list th:hover { color: var(--text-muted); }
+
+        .repo-list th.sort-active {
+            color: var(--accent-teal);
+        }
+
+        .repo-list th .sort-arrow {
+            margin-left: 4px;
+            font-size: 10px;
+        }
+
+        .repo-list td {
+            padding: 8px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(30, 30, 36, 0.5);
+            white-space: nowrap;
+        }
+
+        .repo-list tr {
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .repo-list tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .repo-list tbody tr.selected {
+            background: var(--accent-teal-dim);
+        }
+
+        .list-completeness-bar {
+            width: 60px;
+            height: 4px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        .list-completeness-fill {
+            height: 100%;
+            border-radius: 2px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           DETAIL PANEL — Slides in from right
+        ═══════════════════════════════════════════════════════════════ */
+
+        .detail-panel {
+            width: 0;
+            min-width: 0;
+            overflow: hidden;
+            background: var(--bg-surface);
+            border-left: 1px solid var(--border-subtle);
+            transition: width var(--transition-normal), min-width var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-panel.open {
+            width: 420px;
+            min-width: 420px;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .detail-header-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .detail-close-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all var(--transition-fast);
+        }
+
+        .detail-close-btn:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        .detail-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .detail-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .detail-stack-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .detail-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .detail-meta-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+        }
+
+        .detail-meta-label {
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .detail-meta-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* File checklist */
+        .detail-checklist {
+            list-style: none;
+        }
+
+        .detail-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .detail-checklist .check-yes { color: var(--success); }
+        .detail-checklist .check-no { color: var(--text-dim); opacity: 0.5; }
+
+        /* Git info */
+        .detail-git-info {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .detail-git-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(30, 30, 36, 0.3);
+        }
+
+        .detail-git-label { color: var(--text-dim); }
+        .detail-git-value { color: var(--text-secondary); text-align: right; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Action buttons */
+        .detail-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .detail-action-btn {
+            padding: 6px 12px;
+            border-radius: var(--radius-button);
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .detail-action-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SCAN PROGRESS OVERLAY
+        ═══════════════════════════════════════════════════════════════ */
+
+        .scan-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 11, 14, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scan-overlay.active { display: flex; }
+
+        .scan-modal {
+            background: var(--gradient-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            padding: 32px 40px;
+            min-width: 380px;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .scan-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border-subtle);
+            border-top-color: var(--accent-teal);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .scan-title {
+            font-size: 16px;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+
+        .scan-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .scan-progress-bar {
+            height: 4px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .scan-progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .scan-progress-text {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           STATUS BAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 28px;
+            padding: 0 16px;
+            background: var(--bg-void);
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .status-bar .status-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-bar .status-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .status-bar .status-indicator {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 6px var(--success);
+        }
+
+        .status-bar .app-version {
+            color: var(--accent-teal);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           ABOUT MODAL
+        ═══════════════════════════════════════════════════════════════ */
+
+        .about-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 11, 14, 0.94);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-overlay.active { display: flex; }
+
+        .about-modal {
+            background: linear-gradient(145deg, #141518, #18191c);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 32px 40px;
+            min-width: 360px;
+            max-width: 440px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .about-modal .about-close-btn {
+            position: absolute;
+            top: 12px; right: 12px;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all var(--transition-fast);
+        }
+
+        .about-modal .about-close-btn:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        .about-modal .app-icon-large {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            margin: 0 auto 16px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .about-modal .about-app-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 4px;
+        }
+
+        .about-modal .about-app-version {
+            font-size: 14px;
+            color: var(--accent-teal);
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            margin-bottom: 12px;
+        }
+
+        .about-modal .about-app-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .about-modal .about-license {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+        }
+
+        .about-modal .github-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        .about-modal .github-badge:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .about-modal .about-email {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SETTINGS MODAL
+        ═══════════════════════════════════════════════════════════════ */
+
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 11, 14, 0.94);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .settings-overlay.active { display: flex; }
+
+        .settings-modal {
+            background: linear-gradient(145deg, #141518, #18191c);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 32px 40px;
+            min-width: 400px;
+            max-width: 500px;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .settings-modal .settings-close-btn {
+            position: absolute;
+            top: 12px; right: 12px;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all var(--transition-fast);
+        }
+
+        .settings-modal .settings-close-btn:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        .settings-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 20px;
+        }
+
+        .settings-field {
+            margin-bottom: 16px;
+        }
+
+        .settings-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .settings-field .settings-path {
+            display: flex;
+            gap: 8px;
+        }
+
+        .settings-field input[type="text"] {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: var(--radius-input);
+            border: 1px solid var(--border-input);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .settings-field input[type="text"]:focus {
+            border-color: var(--border-focus);
+        }
+
+        .settings-browse-btn {
+            padding: 8px 14px;
+            border-radius: var(--radius-button);
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .settings-browse-btn:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- TITLE BAR -->
+        <div class="title-bar">
+            <img class="app-icon" src="icon-titlebar.png" alt="RepoGrid">
+            <span class="app-name">RepoGrid</span>
+            <span class="app-tagline">Portfolio Intelligence Dashboard</span>
+            <div class="spacer"></div>
+            <div class="title-bar-controls">
+                <div class="title-bar-actions">
+                    <button class="title-bar-action about-btn" onclick="openAboutModal()" title="About">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    </button>
+                    <button class="title-bar-action" onclick="openSettingsModal()" title="Settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                <div class="title-bar-window-controls">
+                    <button class="title-bar-btn" onclick="window.electronAPI.windowMinimize()" title="Minimize">&#x2500;</button>
+                    <button class="title-bar-btn" onclick="window.electronAPI.windowMaximize()" title="Maximize">&#x25A1;</button>
+                    <button class="title-bar-btn close-btn" onclick="window.electronAPI.windowClose()" title="Close">&#x2715;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <button class="toolbar-btn primary" id="scanBtn" onclick="startScan()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+                Scan
+            </button>
+            <input type="text" class="toolbar-search" id="searchInput" placeholder="Search repos..." oninput="applyFilters()">
+            <div class="toolbar-divider"></div>
+            <button class="toolbar-btn active" id="gridViewBtn" onclick="setView('grid')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Grid
+            </button>
+            <button class="toolbar-btn" id="listViewBtn" onclick="setView('list')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                List
+            </button>
+            <div class="toolbar-divider"></div>
+            <select class="toolbar-sort" id="sortSelect" onchange="applyFilters()">
+                <option value="score-desc">Score (High-Low)</option>
+                <option value="score-asc">Score (Low-High)</option>
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="loc-desc">LOC (Most)</option>
+                <option value="loc-asc">LOC (Least)</option>
+                <option value="commits-desc">Commits (Most)</option>
+            </select>
+            <div class="toolbar-divider"></div>
+            <button class="toolbar-btn" onclick="exportInventory()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+            </button>
+        </div>
+
+        <!-- APP BODY -->
+        <div class="app-body">
+            <!-- SIDEBAR FILTERS -->
+            <div class="sidebar" id="sidebarFilters">
+                <!-- Populated by renderer.js -->
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content" id="mainContent">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-state-icon">&#x1F4C1;</div>
+                    <div class="empty-state-title">No repos scanned yet</div>
+                    <div class="empty-state-desc">Click the Scan button to analyze your portfolio directory and discover all repositories.</div>
+                </div>
+                <div class="repo-grid" id="repoGrid" style="display: none;"></div>
+                <table class="repo-list" id="repoList" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th onclick="sortByColumn('name')">Name <span class="sort-arrow"></span></th>
+                            <th onclick="sortByColumn('category')">Category</th>
+                            <th onclick="sortByColumn('stack')">Stack</th>
+                            <th onclick="sortByColumn('completeness_score')">Score</th>
+                            <th onclick="sortByColumn('tier')">Tier</th>
+                            <th onclick="sortByColumn('loc')">LOC</th>
+                            <th onclick="sortByColumn('git_total_commits')">Commits</th>
+                        </tr>
+                    </thead>
+                    <tbody id="repoListBody"></tbody>
+                </table>
+            </div>
+
+            <!-- DETAIL PANEL -->
+            <div class="detail-panel" id="detailPanel">
+                <div class="detail-header">
+                    <span class="detail-header-title" id="detailTitle">Repo Details</span>
+                    <button class="detail-close-btn" onclick="closeDetail()">&#x2715;</button>
+                </div>
+                <div class="detail-body" id="detailBody">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS BAR -->
+        <div class="status-bar">
+            <div class="status-left">
+                <div class="status-indicator" id="statusBarIndicator"></div>
+                <span id="statusBarText">Status: Ready</span>
+                <span style="color: var(--text-dim);">|</span>
+                <span id="statusBarCount">0 repos</span>
+            </div>
+            <div class="status-right">
+                <span class="app-version">v1.0.0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCAN PROGRESS OVERLAY -->
+    <div class="scan-overlay" id="scanOverlay">
+        <div class="scan-modal">
+            <div class="scan-spinner"></div>
+            <div class="scan-title" id="scanTitle">Scanning Repos...</div>
+            <div class="scan-subtitle" id="scanSubtitle">Analyzing portfolio directory</div>
+            <div class="scan-progress-bar">
+                <div class="scan-progress-fill" id="scanProgressFill"></div>
+            </div>
+            <div class="scan-progress-text" id="scanProgressText">0%</div>
+        </div>
+    </div>
+
+    <!-- ABOUT MODAL -->
+    <div class="about-overlay" id="aboutOverlay" onclick="closeAboutModal(event)">
+        <div class="about-modal" onclick="event.stopPropagation()">
+            <button class="about-close-btn" onclick="closeAboutModal()">&#x2715;</button>
+            <img class="app-icon-large" src="icon-titlebar.png" alt="RepoGrid">
+            <div class="about-app-name">RepoGrid</div>
+            <div class="about-app-version">v1.0.0</div>
+            <div class="about-app-desc">Portfolio Intelligence Dashboard. Scan, score, and explore your entire repo portfolio from a single interface.</div>
+            <div class="about-license">MIT License | Jason Paul Michaels</div>
+            <a class="github-badge" onclick="window.electronAPI.openExternal('https://github.com/sanchez314c/repo-grid')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+            </a>
+            <div class="about-email">software@jasonpaulmichaels.co</div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="closeSettingsModal(event)">
+        <div class="settings-modal" onclick="event.stopPropagation()">
+            <button class="settings-close-btn" onclick="closeSettingsModal()">&#x2715;</button>
+            <div class="settings-title">Settings</div>
+            <div class="settings-field">
+                <label>Portfolio Scan Directory</label>
+                <div class="settings-path">
+                    <input type="text" id="settingsScanDir" readonly>
+                    <button class="settings-browse-btn" onclick="browseScanDir()">Browse</button>
+                </div>
+            </div>
+            <div class="settings-field">
+                <label>Last Scan</label>
+                <div style="font-size: 13px; color: var(--text-secondary);" id="settingsLastScan">Never</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
