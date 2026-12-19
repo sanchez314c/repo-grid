@@ -1,3 +1,6 @@
+> **IN PROGRESS. USE AT YOUR OWN RISK.**
+> This project is unfinished and changes without notice.
+
 # RepoGrid
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
